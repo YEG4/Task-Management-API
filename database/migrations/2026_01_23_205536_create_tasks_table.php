@@ -1,6 +1,6 @@
 <?php
 
-use App\TaskStatus;
+use App\Enums\TaskStatus;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -16,9 +16,9 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->text('description');
-            $table->enum('status', array_column(TaskStatus::cases(), 'value'));
-            $table->foreignId('assignee_id')->constrained()->onDelete('set null');
-            $table->foreignId('author_id')->constrained()->onDelete('set null');
+            $table->string('status')->default(TaskStatus::DRAFT->value);
+            $table->foreignId('assignee_id')->nullable()->references('id')->on('users')->onDelete('set null');
+            $table->foreignId('author_id')->nullable()->references('id')->on('users')->onDelete('set null');
             $table->foreignId('project_id')->constrained()->cascadeOnDelete();
             $table->timestamps();
         });

@@ -2,10 +2,31 @@
 
 namespace App\Models;
 
+use App\Enums\TaskStatus;
 use Illuminate\Database\Eloquent\Model;
 
 class Task extends Model
 {
+    protected $fillable = [
+        'title',
+        'description',
+        'status',
+        'project_id',
+        'assignee_id',
+        'author_id',
+    ];
+
+    protected $attributes = [
+        'status' => TaskStatus::DRAFT->value,
+    ];
+
+    protected function casts()
+    {
+        return [
+            'status' => TaskStatus::class,
+        ];
+    }
+
     public function author()
     {
         return $this->belongsTo(User::class);
