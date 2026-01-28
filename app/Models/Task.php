@@ -27,6 +27,24 @@ class Task extends Model
         ];
     }
 
+    public function scopeAssignedOnly($query, $text, User $user)
+    {
+        if (! $text) {
+            return $query;
+        }
+
+        return $query->where('assignee_id', $user->id);
+    }
+
+    public function scopeStatus($query, $text)
+    {
+        if (! $text) {
+            return $query;
+        }
+
+        return $query->where('status', $text);
+    }
+
     public function author()
     {
         return $this->belongsTo(User::class);
