@@ -17,9 +17,7 @@ return new class extends Migration
             $table->string('title');
             $table->text('description');
             $table->string('status')->default(TaskStatus::DRAFT->value);
-            $table->foreignId('assignee_id')->nullable()->references('id')->on('users')->onDelete('set null');
             $table->foreignId('author_id')->nullable()->references('id')->on('users')->onDelete('set null');
-            $table->foreignId('project_id')->constrained()->cascadeOnDelete();
             $table->timestamps();
         });
     }

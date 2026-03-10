@@ -11,8 +11,6 @@ class Task extends Model
         'title',
         'description',
         'status',
-        'project_id',
-        'assignee_id',
         'author_id',
     ];
 

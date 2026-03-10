@@ -20,6 +20,16 @@ class TaskRepository extends BaseRepository implements TaskRepositoryInterface
         parent::__construct($model);
     }
 
+    public function paginate(int $perPage = 10, ?string $search = null)
+    {
+        return Task::query()->when($search, function ($query, $search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'ilike', "%{$search}%")
+                    ->orWhere('description', 'ilike', "%{$search}%");
+            });
+        })->latest()->paginate($perPage);
+    }
+
     public function getUserTasks(User $user, array $filters = []): Collection
     {
         $query = Task::query()->whereIn('project_id', $user->projects()->select('projects.id'));
